@@ -1,0 +1,412 @@
+{
+  "info": {
+    "_postman_id": "368c8469-abc4-4b0e-82a8-cf6b3abc3d0e",
+    "name": "Cource_paper_postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "2865633"
+  },
+  "item": [
+    {
+      "name": "collection full lifecicle",
+      "item": [
+        {
+          "name": "Get_all_task",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Content-Type is present\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is less than 450ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(450);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/list/{{list_id_static}}/task",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "list",
+                "{{list_id_static}}",
+                "task"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create_new_task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Content-Type is present\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is less than 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "pm.test(\"Save task ID to environment\", function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    const task_id = responseJson.id;",
+                  "",
+                  "    pm.environment.set(\"task_id\", task_id);",
+                  "    pm.expect(task_id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Save task NAME to environment\", function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    const name = responseJson.name;",
+                  "",
+                  "    pm.environment.set(\"task_given_name\", name);",
+                  "    pm.expect(name).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Task by Postman created\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/list/{{list_id_static}}/task",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "list",
+                "{{list_id_static}}",
+                "task"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get_certain_task",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/task/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "task",
+                "{{task_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update_task",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Updated name appears in response\", function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    const updated_name = pm.environment.get(\"task_updated_name\");",
+                  "",
+                  "    pm.expect(responseJson.name).to.eql(updated_name);",
+                  "});",
+                  "",
+                  "pm.test(\"Only name field has changed\", function () {",
+                  "    const responseJson = pm.response.json();",
+                  "    const updated_name = pm.environment.get(\"task_updated_name\");",
+                  "    const originalName = pm.environment.get(\"task_given_name\");",
+                  "",
+                  "    pm.expect(responseJson.name).to.eql(updated_name);",
+                  "",
+                  "    pm.expect(responseJson.name).to.not.eql(originalName);",
+                  "",
+                  "    pm.expect(responseJson.id).to.eql(pm.environment.get(\"task_id\"));",
+                  "    });"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"updated name task by Postman created\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/task/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "task",
+                "{{task_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete_task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Task deleted successfully\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "",
+                  "    pm.environment.unset(\"task_id\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is less than 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/task/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "task",
+                "{{task_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "jwt",
+    "jwt": [
+      {
+        "key": "algorithm",
+        "value": "HS256",
+        "type": "string"
+      },
+      {
+        "key": "isSecretBase64Encoded",
+        "value": false,
+        "type": "boolean"
+      },
+      {
+        "key": "payload",
+        "value": "{}",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      },
+      {
+        "key": "headerPrefix",
+        "value": "Bearer",
+        "type": "string"
+      },
+      {
+        "key": "queryParamKey",
+        "value": "token",
+        "type": "string"
+      },
+      {
+        "key": "header",
+        "value": "{}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
