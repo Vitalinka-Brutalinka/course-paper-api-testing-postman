@@ -53,7 +53,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "value": "{{auth_api_key}}",
                 "type": "text"
               },
               {
@@ -131,7 +131,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "value": "{{auth_api_key}}",
                 "type": "text"
               }
             ],
@@ -192,7 +192,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "value": "{{auth_api_key}}",
                 "type": "text"
               }
             ],
@@ -261,7 +261,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "value": "{{auth_api_key}}",
                 "type": "text"
               }
             ],
@@ -315,7 +315,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "pk_302462603_1XI8DMDJ143Z6Y9O643PPQH82LGRDQHK",
+                "value": "{{auth_api_key}}",
                 "type": "text"
               },
               {
